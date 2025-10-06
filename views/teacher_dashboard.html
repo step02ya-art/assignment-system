@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="navbar">
+    <a href="/teacher/dashboard">ダッシュボード</a>
+    <a href="/teacher/assignment/new">新規課題</a>
+    <a href="/logout">ログアウト</a>
+  </div>
+  <div class="container">
+    <h1>先生ダッシュボード</h1>
+    <div class="flash">{{ flash }}</div>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>種別</th><th>タイトル</th><th>説明</th><th>期限</th><th>操作</th></tr>
+        </thead>
+        <tbody>
+          {{ assignments_rows }}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

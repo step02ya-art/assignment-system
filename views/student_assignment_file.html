@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="navbar">
+    <a href="/student/dashboard">ダッシュボード</a>
+    <a href="/logout">ログアウト</a>
+  </div>
+  <div class="container">
+    <h1>{{ title_text }}</h1>
+    <div class="flash">{{ flash }}</div>
+    <p><strong>説明:</strong> {{ description_text }}</p>
+    <p><strong>期限:</strong> {{ deadline }}</p>
+    <p><strong>ステータス:</strong> {{ status_badge }}</p>
+    <p>{{ file_link }}</p>
+    <p><strong>点数:</strong> {{ grade }}</p>
+    <p><strong>フィードバック:</strong> {{ feedback }}</p>
+    <h2>提出フォーム</h2>
+    <form method="post" action="/assignment/{{ assignment_id }}/file" enctype="multipart/form-data">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <div class="form-group">
+        <input type="file" name="assignment_file" required>
+      </div>
+      <button type="submit" class="btn btn-primary">提出</button>
+    </form>
+  </div>
+</body>
+</html>

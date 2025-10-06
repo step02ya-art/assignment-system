@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <style>
+  textarea {
+    width: 100%;
+    min-height: 150px;
+  }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <a href="/teacher/dashboard">ダッシュボード</a>
+    <a href="/teacher/assignment/new">新規課題</a>
+    <a href="/logout">ログアウト</a>
+  </div>
+  <div class="container">
+    <h1>新規課題作成</h1>
+    <div class="flash">{{ flash }}</div>
+    <form method="post" action="/teacher/assignment/new" enctype="multipart/form-data">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <div class="form-group">
+        <label>種別</label>
+        <select name="type">
+          <option value="file">ファイル提出</option>
+          <option value="quiz_mc">クイズ択一</option>
+          <option value="quiz_tf">クイズ○×</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>タイトル</label>
+        <input type="text" name="title" required>
+      </div>
+      <div class="form-group">
+        <label>説明</label>
+        <textarea name="description"></textarea>
+      </div>
+      <div class="form-group">
+        <label>期限 (YYYY-MM-DD 形式)</label>
+        <input type="date" name="deadline">
+      </div>
+      <div class="form-group">
+        <label>クイズ定義 (JSON)</label>
+        <textarea name="quiz_json" placeholder="例:
+{{ sample_mc }}"></textarea>
+        <small>空欄の場合、サンプル問題が自動で設定されます。</small>
+      </div>
+      <div class="form-group">
+        <label>合格後に表示する解説PDF (任意)</label>
+        <input type="file" name="explanation_pdf" accept=".pdf">
+      </div>
+      <button type="submit" class="btn btn-primary">作成</button>
+    </form>
+  </div>
+</body>
+</html>

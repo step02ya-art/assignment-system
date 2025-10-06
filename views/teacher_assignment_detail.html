@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="navbar">
+    <a href="/teacher/dashboard">ダッシュボード</a>
+    <a href="/teacher/assignment/new">新規課題</a>
+    <a href="/logout">ログアウト</a>
+  </div>
+  <div class="container">
+    <h1>課題詳細</h1>
+    <div class="flash">{{ flash }}</div>
+    <p><strong>種別:</strong> {{ type }}</p>
+    <p><strong>タイトル:</strong> {{ title_text }}</p>
+    <p><strong>説明:</strong> {{ description_text }}</p>
+    <p><strong>期限:</strong> {{ deadline }}</p>
+    <p><strong>解説PDF:</strong> {{ explanation_link }}</p>
+    <h2>提出一覧</h2>
+    <div class="table-responsive">
+      <table>
+        <thead><tr><th>学生</th><th>ファイル</th><th>提出日時</th><th>点数</th><th>フィードバック</th><th>操作</th></tr></thead>
+        <tbody>
+          {{ submissions_rows }}
+        </tbody>
+      </table>
+    </div>
+    <h2>クイズ合格者一覧</h2>
+    <div class="table-responsive">
+      <table>
+        <thead><tr><th>学生</th><th>正解数/総数</th><th>合否</th><th>日時</th></tr></thead>
+        <tbody>
+          {{ quiz_rows }}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

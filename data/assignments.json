@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "type": "file",
+    "title": "テスト課題",
+    "description": "説明文",
+    "deadline": "2025-12-31T00:00:00.000Z",
+    "quiz": null,
+    "explanationFile": "",
+    "createdBy": 1,
+    "createdAt": "2025-10-06T11:36:17.768Z"
+  },
+  {
+    "id": 2,
+    "type": "quiz_mc",
+    "title": "Quiz課題",
+    "description": "クイズテスト",
+    "deadline": "2025-12-31T00:00:00.000Z",
+    "quiz": {
+      "questions": [
+        {
+          "type": "mc",
+          "question": "問題文",
+          "choices": [
+            "選択肢1",
+            "選択肢2",
+            "選択肢3"
+          ],
+          "correct": 0
+        }
+      ]
+    },
+    "explanationFile": "",
+    "createdBy": 1,
+    "createdAt": "2025-10-06T11:36:56.636Z"
+  }
+]

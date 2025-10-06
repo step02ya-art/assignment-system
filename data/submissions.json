@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1,
+    "assignmentId": 1,
+    "userId": 2,
+    "file": "assignment_1_user_2_1759750585090.txt",
+    "submittedAt": "2025-10-06T11:36:25.090Z",
+    "grade": 80,
+    "feedback": "Good",
+    "gradedAt": "2025-10-06T11:36:43.047Z"
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "username": "teacher1",
+    "passwordHash": "eb0b4270edb36c1ea88cc99ee34e45b591da06b486f6b3e7fde5ba7a9c283349",
+    "role": "teacher",
+    "email": ""
+  },
+  {
+    "id": 2,
+    "username": "student1",
+    "passwordHash": "264c8c381bf16c982a4e59b0dd4c6f7808c51a05f64c35db42cc78a2a72875bb",
+    "role": "student",
+    "email": ""
+  }
+]

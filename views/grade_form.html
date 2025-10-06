@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="navbar">
+    <a href="/teacher/dashboard">ダッシュボード</a>
+    <a href="/teacher/assignment/{{ assignment_id }}">戻る</a>
+    <a href="/logout">ログアウト</a>
+  </div>
+  <div class="container">
+    <h1>採点</h1>
+    <div class="flash">{{ flash }}</div>
+    <p><strong>学生:</strong> {{ username }}</p>
+    <p><strong>提出ファイル:</strong> {{ file_link }}</p>
+    <form method="post" action="/teacher/assignment/{{ assignment_id }}/grade/{{ id }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <div class="form-group">
+        <label>点数</label>
+        <input type="number" name="grade" value="{{ grade }}" step="1" min="0">
+      </div>
+      <div class="form-group">
+        <label>フィードバック</label>
+        <textarea name="feedback">{{ feedback }}</textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">保存</button>
+    </form>
+  </div>
+</body>
+</html>
